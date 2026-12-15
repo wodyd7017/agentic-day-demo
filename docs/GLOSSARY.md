@@ -12,5 +12,5 @@
 | 공급사 품질 | 배치에 기록된 공급사 품질 값. 확인된 단위 없음 | `supplier_quality` (`SupplierQuality`) |
 | 납기 지연 | 배치에 기록된 납기 지연 값. 확인된 단위 없음 | `delivery_delay` (`DeliveryDelay`) |
 | 스코어카드 항목 | 공급사 품질·납기 값을 보여 주는 생산 배치 한 건 | `production_batches` |
-| 공급사 개선 요청 | 배치당 한 건 저장하는 내부 요청 내용. 시정조치와 별개(계획) | `supplier_improvement_requests` (예정) |
+| 공급사 개선 요청 | 배치당 한 건 저장하는 내부 요청 내용. 시정조치와 별개 | `supplier_improvement_requests` |
 | 원본 분류값 | 판정이나 챗봇에 사용하지 않는 원본 `0`/`1` | `defect_status` (`DefectStatus`) |
