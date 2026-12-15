@@ -11,20 +11,20 @@
 | `app/` | Next.js 앱 |
 | `ui/` | 디자인 라이브러리: 컴포넌트, 테마, 토큰 |
 | `data/` | 데이터 파일(시작할 때 DB로 적재) |
-| `db/init/` | 읽기 전용 계정, DB 테이블 정의, CSV 적재 |
+| `db/init/` | 읽기 전용 계정, DB 테이블 정의, CSV 적재, 에너지 절감 과제 테이블 |
 | `mocks/api/` | WireMock 매핑과 `quality-standards.json`의 지표 정의 및 위험 기준 |
 | `scripts/demo.sh` | mock과 앱 실행 |
 
 ## 서비스 (`compose.yaml`)
 | 서비스 | 이미지 | 포트 | 지금 | 나중에 |
 |---|---|---|---|---|
-| db | postgres:17.12 | 5432 | 시제품 DB: 배치와 시정조치 | 운영 DB 연결은 범위 밖 |
+| db | postgres:17.12 | 5432 | 시제품 DB: 배치, 시정조치와 에너지 절감 과제 | 운영 DB 연결은 범위 밖 |
 | api | wiremock/wiremock:3.13.2 | 8080 | 품질 기준 대역 | 사내 품질 기준 API 연결은 범위 밖 |
 
 ## 환경변수 (`app/.env.example`)
 | 이름 | mock 값 | 뜻 |
 |---|---|---|
-| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (조회·조치 저장) |
+| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (조회·시정조치와 과제 저장) |
 | API_BASE_URL | `http://localhost:8080` | 품질 기준 API 대역 |
 | READONLY_DATABASE_URL | `postgres://app_readonly:app_readonly@localhost:5432/app` | 챗봇의 읽기 전용 DB 계정. 앱은 시정조치 열을 챗봇에 노출하지 않는다. |
 | GENERATIVE_UI_MODEL | `claude-haiku-5.5` | 챗봇에서 질문 해석 및 답변 화면에 사용할 모델 |
@@ -33,10 +33,10 @@
 ## 실행
 Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한 뒤 앱을 포트 3000에서 연다. DB와 대역은 Codespace 내부 주소에만 연결된다. CSV는 새 DB가 초기화될 때 한 번 적재된다. 앱 기록은 `.scratch/app.log`에서 확인한다.
 
-`CODESPACES=true`일 때 `app/next.config.mjs`는 시정조치 조회·저장 요청에 `.devcontainer/devcontainer.json`의 첫 전달 포트인 `localhost:3000`만 추가로 허용한다. Codespace 웹 주소의 기존 접속과 Codespace 밖의 기본 출처 검사는 그대로 유지한다.
+`CODESPACES=true`일 때 `app/next.config.mjs`는 시정조치와 에너지 절감 과제의 조회·저장 요청에 `.devcontainer/devcontainer.json`의 첫 전달 포트인 `localhost:3000`만 추가로 허용한다. Codespace 웹 주소의 기존 접속과 Codespace 밖의 기본 출처 검사는 그대로 유지한다.
 
 배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.
 
-## 생산단가 vs 에너지 효율 리포트 (계획)
+## 생산단가 vs 에너지 효율 리포트
 
-`/energy-report`는 기존 배치 데이터를 읽으며, 에너지 절감 과제는 같은 Postgres의 `energy_saving_tasks`에 따로 저장할 예정이다. CSV는 재적재하지 않는다. 새 DB는 초기화 중, 기존 DB는 `scripts/demo.sh` 실행 중에 동일한 스키마를 적용해 기존 기록을 보존한다. 서비스·포트·환경변수와 챗봇의 데이터 범위는 그대로다.
+`/energy-report`는 기존 배치 데이터에서 효율 하위 25%의 경계값을 구하고, 그 값 이하를 배치 20개씩 보여 준다. 에너지 절감 과제는 같은 Postgres의 `energy_saving_tasks`에 따로 저장한다. 새 DB는 초기화 중, 기존 DB는 `scripts/demo.sh` 실행 중에 같은 과제 테이블 정의를 적용한다. 기존 DB에 CSV를 다시 적재하지 않아 배치와 시정조치는 보존된다. 서비스·포트·환경변수와 챗봇의 데이터 범위는 그대로다.

@@ -12,5 +12,5 @@
 | 생산단가 | 배치 총비용을 생산량으로 나눈 개당 비용. 알려진 통화 단위 없음 | `unit_cost` (조회 시 `production_cost / production_volume`) |
 | 에너지 효율 | 배치에 기록된 원본 효율 값. 알려진 표시 단위 없음 | `energy_efficiency` (`EnergyEfficiency`) |
 | 저효율 배치 | 에너지 효율 하위 25% 경계값 이하인 배치 | `energy_efficiency`로 조회 시 판정 |
-| 에너지 절감 과제 | 저효율 배치에 남기는 과제 내용과 상태. 시정조치와 별도 | `energy_saving_tasks` (계획) |
+| 에너지 절감 과제 | 저효율 배치에 남기는 과제 내용과 상태. 시정조치와 별도 | `energy_saving_tasks` |
 | 원본 분류값 | 판정이나 챗봇에 사용하지 않는 원본 `0`/`1` | `defect_status` (`DefectStatus`) |
