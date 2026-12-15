@@ -47,7 +47,7 @@
 ## Phase 7: 교차 검증과 전달
 
 - [X] T017 `scripts/demo.sh`로 시작한 뒤 [quickstart.md](quickstart.md)에 따라 모든 기능, DB 적재와 읽기 제약, 모바일 화면, 빌드·타입·린트를 확인하고 실패를 수정한다.
-- [ ] T018 `docs/ARCHITECTURE.md`, `docs/FEATURE_MAP.md`를 실제 동작과 맞춘 뒤 브랜치를 푸시하고 PR 및 `.scratch/handback.md`에 사용법과 범위를 남긴다.
+- [X] T018 `docs/ARCHITECTURE.md`, `docs/FEATURE_MAP.md`를 실제 동작과 맞춘 뒤 브랜치를 푸시하고 PR 및 `.scratch/handback.md`에 사용법과 범위를 남긴다.
 
 ## 의존성과 병렬 예시
 
