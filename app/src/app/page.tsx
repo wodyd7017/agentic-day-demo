@@ -37,6 +37,7 @@ export default async function HomePage({ searchParams }: {
         <nav className="flex flex-wrap gap-4 text-sm">
           <Link href="/supplier-scorecard" className="underline">공급사 품질·납기 스코어카드</Link>
           <Link href="/energy-report" className="underline">생산단가 vs 에너지 효율 리포트</Link>
+          <Link href="/equipment" className="underline">설비 다운타임·안전 현황판</Link>
         </nav>
       </header>
       <QualitySummary metrics={metrics} />

@@ -18,13 +18,13 @@
 ## 서비스 (`compose.yaml`)
 | 서비스 | 이미지 | 포트 | 지금 | 나중에 |
 |---|---|---|---|---|
-| db | postgres:17.12 | 5432 | 시제품 DB: 배치, 시정조치, 공급사 개선 요청, 에너지 절감 과제 | 운영 DB 연결은 범위 밖 |
+| db | postgres:17.12 | 5432 | 시제품 DB: 배치, 시정조치, 공급사 개선 요청, 에너지 절감 과제, 설비 점검 티켓 | 운영 DB 연결은 범위 밖 |
 | api | wiremock/wiremock:3.13.2 | 8080 | 품질 기준 대역 | 사내 품질 기준 API 연결은 범위 밖 |
 
 ## 환경변수 (`app/.env.example`)
 | 이름 | mock 값 | 뜻 |
 |---|---|---|
-| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (배치 조회, 시정조치·개선 요청·에너지 절감 과제 저장) |
+| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (배치 조회, 시정조치·개선 요청·에너지 절감 과제·설비 점검 티켓 저장) |
 | API_BASE_URL | `http://localhost:8080` | 품질 기준 API 대역 |
 | READONLY_DATABASE_URL | `postgres://app_readonly:app_readonly@localhost:5432/app` | 챗봇의 읽기 전용 DB 계정. 앱은 시정조치 열을 챗봇에 노출하지 않는다. |
 | GENERATIVE_UI_MODEL | `claude-haiku-5.5` | 챗봇에서 질문 해석 및 답변 화면에 사용할 모델 |
@@ -46,3 +46,7 @@ Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한
 ## 생산단가 vs 에너지 효율 리포트
 
 `/energy-report`는 기존 배치 데이터에서 효율 하위 25%의 경계값을 구하고, 그 값 이하를 배치 20개씩 보여 준다. 에너지 절감 과제는 같은 Postgres의 `energy_saving_tasks`에 따로 저장한다. 새 DB는 초기화 중, 기존 DB는 `scripts/demo.sh` 실행 중에 같은 과제 테이블 정의를 적용한다. 기존 DB에 CSV를 다시 적재하지 않아 배치와 시정조치는 보존된다. 서비스·포트·환경변수와 챗봇의 데이터 범위는 그대로다.
+
+## 설비 현황판
+
+`/equipment`는 `production_batches`의 다운타임 비율과 안전사고 건수를 읽어 선택한 수치가 큰 순으로 20행씩 보여 준다. 같은 수치는 배치 번호가 작은 순으로 보여 준다. `equipment_inspection_tickets`에 배치·항목별 티켓을 저장하고, 내용은 티켓을 열 때만 읽는다. 새 서비스, 설정, 키, 위험 기준은 없다. 품질 기준 대역과 챗봇에는 티켓을 연결하지 않는다. 데모 시작 때 새 티켓 표가 없으면 만들되, 기존 배치와 시정조치는 그대로 둔다.
