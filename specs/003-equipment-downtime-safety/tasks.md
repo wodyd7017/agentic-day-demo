@@ -6,7 +6,7 @@
 
 ## 1. 준비
 
-- [ ] T001 `specs/003-equipment-downtime-safety/plan.md`의 승인 기록을 확인하고 `compose.yaml`, `db/init/002-load.sql`, `scripts/demo.sh`의 기존 서비스와 적재 흐름을 유지할 기준을 확인한다.
+- [X] T001 `specs/003-equipment-downtime-safety/plan.md`의 승인 기록을 확인하고 `compose.yaml`, `db/init/002-load.sql`, `scripts/demo.sh`의 기존 서비스와 적재 흐름을 유지할 기준을 확인한다.
 
 ## 2. 공통 기반
 
