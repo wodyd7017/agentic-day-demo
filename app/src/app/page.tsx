@@ -1,3 +1,6 @@
+import { Button } from '@repo/ui/button';
+import { Link } from '@repo/ui/link';
+
 import { getProductionBatches } from '@/lib/production-batches';
 import { getQualityMetrics } from '@/lib/quality-metrics';
 import { getQualityStandards } from '@/lib/quality-standards';
@@ -32,6 +35,7 @@ export default async function HomePage({ searchParams }: {
         <p className="text-sm font-medium text-muted-foreground">제조 운영 · 품질 관리</p>
         <h1 className="text-3xl">생산 품질 대시보드</h1>
         <p className="text-sm text-muted-foreground">품질 현황을 확인하고 문제 배치의 시정조치를 기록하세요.</p>
+        <Button asChild size="sm" variant="outline"><Link href="/equipment">설비 다운타임·안전 현황판</Link></Button>
       </header>
       <QualitySummary metrics={metrics} />
       <BatchList data={batches} onlyRisky={onlyRisky} risk={batchRisk} />

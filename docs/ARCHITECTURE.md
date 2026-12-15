@@ -18,13 +18,13 @@
 ## 서비스 (`compose.yaml`)
 | 서비스 | 이미지 | 포트 | 지금 | 나중에 |
 |---|---|---|---|---|
-| db | postgres:17.12 | 5432 | 시제품 DB: 배치와 시정조치 | 운영 DB 연결은 범위 밖 |
+| db | postgres:17.12 | 5432 | 시제품 DB: 배치, 시정조치, 설비 점검 티켓 | 운영 DB 연결은 범위 밖 |
 | api | wiremock/wiremock:3.13.2 | 8080 | 품질 기준 대역 | 사내 품질 기준 API 연결은 범위 밖 |
 
 ## 환경변수 (`app/.env.example`)
 | 이름 | mock 값 | 뜻 |
 |---|---|---|
-| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (조회·조치 저장) |
+| DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (조회·조치·설비 점검 티켓 저장) |
 | API_BASE_URL | `http://localhost:8080` | 품질 기준 API 대역 |
 | READONLY_DATABASE_URL | `postgres://app_readonly:app_readonly@localhost:5432/app` | 챗봇의 읽기 전용 DB 계정. 앱은 시정조치 열을 챗봇에 노출하지 않는다. |
 | GENERATIVE_UI_MODEL | `claude-haiku-5.5` | 챗봇에서 질문 해석 및 답변 화면에 사용할 모델 |
@@ -37,6 +37,6 @@ Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한
 
 배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.
 
-## 설비 현황판 (계획)
+## 설비 현황판
 
-`/equipment`는 `production_batches`의 다운타임 비율과 안전사고 건수를 읽고, `equipment_inspection_tickets`에 배치·항목별 티켓을 저장한다. 새 서비스, 설정, 키, 위험 기준은 없다. 기존 품질 기준 대역과 챗봇에는 티켓을 연결하지 않는다. 데모 시작 때 새 티켓 표가 없으면 만들되, 기존 배치와 시정조치는 그대로 둔다.
+`/equipment`는 `production_batches`의 다운타임 비율과 안전사고 건수를 읽어 선택한 수치가 큰 순으로 20행씩 보여 준다. 같은 수치는 배치 번호가 작은 순으로 보여 준다. `equipment_inspection_tickets`에 배치·항목별 티켓을 저장하고, 내용은 티켓을 열 때만 읽는다. 새 서비스, 설정, 키, 위험 기준은 없다. 품질 기준 대역과 챗봇에는 티켓을 연결하지 않는다. 데모 시작 때 새 티켓 표가 없으면 만들되, 기존 배치와 시정조치는 그대로 둔다.
