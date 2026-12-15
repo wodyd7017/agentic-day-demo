@@ -10,3 +10,6 @@
 | KPI | 품질 현황을 요약하는 지표 | `KpiDefinition` |
 | 시정조치(CAPA) | 문제 배치에 남기는 조치 내용과 상태 | `corrective_actions` |
 | 원본 분류값 | 판정이나 챗봇에 사용하지 않는 원본 `0`/`1` | `defect_status` (`DefectStatus`) |
+| 다운타임 비율 | 배치에서 설비가 멈춘 비율 | `downtime_percentage` (`DowntimePercentage`) |
+| 안전사고 건수 | 배치에 기록된 안전사고 수 | `safety_incidents` (`SafetyIncidents`) |
+| 설비 점검 티켓 | 배치의 다운타임 또는 안전사고에 한 건씩 남기는 점검 내용 | `equipment_inspection_tickets` (계획) |
