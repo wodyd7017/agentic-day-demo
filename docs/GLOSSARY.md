@@ -13,4 +13,8 @@
 | 납기 지연 | 배치에 기록된 납기 지연 값. 확인된 단위 없음 | `delivery_delay` (`DeliveryDelay`) |
 | 스코어카드 항목 | 공급사 품질·납기 값을 보여 주는 생산 배치 한 건 | `production_batches` |
 | 공급사 개선 요청 | 배치당 한 건 저장하는 내부 요청 내용. 시정조치와 별개 | `supplier_improvement_requests` |
+| 생산단가 | 배치 총비용을 생산량으로 나눈 개당 비용. 알려진 통화 단위 없음 | `unit_cost` (조회 시 `production_cost / production_volume`) |
+| 에너지 효율 | 배치에 기록된 원본 효율 값. 알려진 표시 단위 없음 | `energy_efficiency` (`EnergyEfficiency`) |
+| 저효율 배치 | 에너지 효율 하위 25% 경계값 이하인 배치 | `energy_efficiency`로 조회 시 판정 |
+| 에너지 절감 과제 | 저효율 배치에 남기는 과제 내용과 상태. 시정조치와 별도 | `energy_saving_tasks` |
 | 원본 분류값 | 판정이나 챗봇에 사용하지 않는 원본 `0`/`1` | `defect_status` (`DefectStatus`) |

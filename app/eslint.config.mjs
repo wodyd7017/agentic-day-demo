@@ -11,8 +11,12 @@ export default defineConfig([
   },
   globalIgnores([
     '.next/**',
+    'build/**',
+    'coverage/**',
+    'dist/**',
     'reports/**',
     'next-env.d.ts',
     'node_modules/**',
+    '**/*.min.js',
   ]),
 ]);
