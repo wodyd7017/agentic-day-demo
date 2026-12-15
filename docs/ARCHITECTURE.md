@@ -33,4 +33,6 @@
 ## 실행
 Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한 뒤 앱을 포트 3000에서 연다. DB와 대역은 Codespace 내부 주소에만 연결된다. CSV는 새 DB가 초기화될 때 한 번 적재된다. 앱 기록은 `.scratch/app.log`에서 확인한다.
 
+`CODESPACES=true`일 때 `app/next.config.mjs`는 시정조치 조회·저장 요청에 `.devcontainer/devcontainer.json`의 첫 전달 포트인 `localhost:3000`만 추가로 허용한다. Codespace 웹 주소의 기존 접속과 Codespace 밖의 기본 출처 검사는 그대로 유지한다.
+
 배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.
