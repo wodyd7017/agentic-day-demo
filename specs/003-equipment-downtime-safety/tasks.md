@@ -32,8 +32,8 @@
 ## 5. 마무리와 전달
 
 - [X] T010 [P] `docs/ARCHITECTURE.md`, `docs/FEATURE_MAP.md`, `docs/DOMAIN.md`, `docs/GLOSSARY.md`를 실제 동작과 일치시키고 계획 표시를 갱신한다.
-- [ ] T011 [P] `specs/003-equipment-downtime-safety/quickstart.md`대로 기존 빌드·타입·린트를 실행한다. Codespace에서 `scripts/demo.sh` 실행 뒤 두 서비스, DB 행 수·내용·권한, 두 화면과 F-01~F-06, 1280px·390px에서 조작을 확인한다.
-- [ ] T012 `specs/003-equipment-downtime-safety/tasks.md`에 완료 상태를 기록하고 브랜치를 푸시한다. PR에서 승인을 요청하고, `.scratch/handback.md`에 여는 방법과 첫 조작을 남긴다.
+- [X] T011 [P] `specs/003-equipment-downtime-safety/quickstart.md`대로 기존 빌드·타입·린트를 실행한다. Codespace에서 `scripts/demo.sh` 실행 뒤 두 서비스, DB 행 수·내용·권한, 두 화면과 F-01~F-06, 1280px·390px에서 조작을 확인한다.
+- [X] T012 `specs/003-equipment-downtime-safety/tasks.md`에 완료 상태를 기록하고 브랜치를 푸시한다. PR에서 승인을 요청하고, `.scratch/handback.md`에 여는 방법과 첫 조작을 남긴다.
 
 ## 순서와 병렬 작업
 
