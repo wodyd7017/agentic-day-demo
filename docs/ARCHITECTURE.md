@@ -36,3 +36,7 @@ Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한
 `CODESPACES=true`일 때 `app/next.config.mjs`는 시정조치 조회·저장 요청에 `.devcontainer/devcontainer.json`의 첫 전달 포트인 `localhost:3000`만 추가로 허용한다. Codespace 웹 주소의 기존 접속과 Codespace 밖의 기본 출처 검사는 그대로 유지한다.
 
 배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.
+
+## 생산단가 vs 에너지 효율 리포트 (계획)
+
+`/energy-report`는 기존 배치 데이터를 읽으며, 에너지 절감 과제는 같은 Postgres의 `energy_saving_tasks`에 따로 저장할 예정이다. CSV는 재적재하지 않는다. 새 DB는 초기화 중, 기존 DB는 `scripts/demo.sh` 실행 중에 동일한 스키마를 적용해 기존 기록을 보존한다. 서비스·포트·환경변수와 챗봇의 데이터 범위는 그대로다.
