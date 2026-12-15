@@ -31,8 +31,8 @@
 ## 5. 확인 및 전달
 
 - [X] T011 [P] `docs/ARCHITECTURE.md`, `docs/DOMAIN.md`, `docs/GLOSSARY.md`, `docs/FEATURE_MAP.md`를 실제 동작과 일치시킨다.
-- [ ] T012 [P] `specs/003-energy-cost-report/quickstart.md` 절차로 빌드·타입·린트, DB 보존과 초기 적재, 두 화면 폭, 기존 기능과 새 기능을 확인한다.
-- [ ] T013 확인된 구현을 커밋·푸시하고 검토용 PR과 `.scratch/handback.md`에 사용 방법을 남긴다.
+- [X] T012 [P] `specs/003-energy-cost-report/quickstart.md` 절차로 빌드·타입·린트, DB 보존과 초기 적재, 두 화면 폭, 기존 기능과 새 기능을 확인한다.
+- [X] T013 확인된 구현을 커밋·푸시하고 검토용 PR과 `.scratch/handback.md`에 사용 방법을 남긴다.
 
 ## 의존성과 구현 순서
 
