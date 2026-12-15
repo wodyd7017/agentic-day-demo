@@ -36,3 +36,9 @@ Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한
 `CODESPACES=true`일 때 `app/next.config.mjs`는 시정조치 조회·저장 요청에 `.devcontainer/devcontainer.json`의 첫 전달 포트인 `localhost:3000`만 추가로 허용한다. Codespace 웹 주소의 기존 접속과 Codespace 밖의 기본 출처 검사는 그대로 유지한다.
 
 배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.
+
+## 공급사 스코어카드 (계획)
+
+- `/supplier-scorecard`에서 기존 DB의 배치별 공급사 품질과 납기 지연을 읽는다. 기존 품질 기준 대역과 별개인 시제품 기준을 사용하며 새 대역, 포트, 환경변수는 없다.
+- `DATABASE_URL`로 같은 DB의 별도 공급사 개선 요청 테이블에 저장한다. 챗봇용 계정에는 이 테이블을 읽을 권한을 주지 않는다.
+- 새 DB는 초기화 시 테이블을 만들고, 기존 데모 DB는 `scripts/demo.sh`에서 같은 SQL을 다시 적용해 배치나 시정조치 기록을 지우지 않고 테이블을 추가한다.
