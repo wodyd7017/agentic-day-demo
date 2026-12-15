@@ -3,7 +3,7 @@
 ## 스택
 - Next.js 16.5.1(App Router), React 19.3.1, TypeScript 6.0.3, `pg` 8.23.1. 화면은 `ui/` 디자인 라이브러리(`@repo/ui`).
 - yarn workspaces: `app/`, `ui/`
-- 아래는 승인 전 구현 계획이며 현재 실행되는 대시보드를 설명하는 것이 아니다.
+- 챗봇은 Copilot SDK 1.0.34로 질문을 해석하고 json-render 0.24.0으로 답변 화면을 구성한다. DB 행과 집계값은 Copilot으로 보내지 않고 앱이 화면에 채운다.
 
 ## 폴더
 | 폴더 | 내용 |
@@ -11,8 +11,8 @@
 | `app/` | Next.js 앱 |
 | `ui/` | 디자인 라이브러리: 컴포넌트, 테마, 토큰 |
 | `data/` | 데이터 파일(시작할 때 DB로 적재) |
-| `db/init/` | DB 테이블 정의·적재 SQL |
-| `mocks/api/` | WireMock 매핑(외부 API mock) |
+| `db/init/` | 읽기 전용 계정, DB 테이블 정의, CSV 적재 |
+| `mocks/api/` | WireMock 매핑과 `quality-standards.json`의 지표 정의 및 위험 기준 |
 | `scripts/demo.sh` | mock과 앱 실행 |
 
 ## 서비스 (`compose.yaml`)
@@ -26,9 +26,11 @@
 |---|---|---|
 | DATABASE_URL | `postgres://app:app@localhost:5432/app` | 시제품 DB (조회·조치 저장) |
 | API_BASE_URL | `http://localhost:8080` | 품질 기준 API 대역 |
-| READONLY_DATABASE_URL | `postgres://app_readonly:app_readonly@localhost:5432/app` | 챗봇 조회 전용으로 추가 예정 |
-| GENERATIVE_UI_MODEL | Codespace 토큰으로 사용할 수 있는 모델 | 챗봇 설정으로 추가 예정 |
+| READONLY_DATABASE_URL | `postgres://app_readonly:app_readonly@localhost:5432/app` | 챗봇의 읽기 전용 DB 계정. 앱은 시정조치 열을 챗봇에 노출하지 않는다. |
+| GENERATIVE_UI_MODEL | `claude-haiku-5.5` | 챗봇에서 질문 해석 및 답변 화면에 사용할 모델 |
 | COPILOT_GITHUB_TOKEN 또는 GITHUB_TOKEN | 대역 없음 | Codespace가 제공하는 값. 저장소에 기록하지 않음 |
 
 ## 실행
-승인 후 구현이 완료되면 Codespace에서 `bash scripts/demo.sh`로 시작한다. 앱은 포트 3000을 쓴다.
+Codespace에서 `bash scripts/demo.sh`를 실행하면 DB와 대역을 준비한 뒤 앱을 포트 3000에서 연다. DB와 대역은 Codespace 내부 주소에만 연결된다. CSV는 새 DB가 초기화될 때 한 번 적재된다. 앱 기록은 `.scratch/app.log`에서 확인한다.
+
+배치 목록과 챗봇 표는 20행씩 표시한다. 챗봇은 표 조회를 앱 메모리에 최대 30분 동안 보관한다. 앱이 다시 시작되거나 표가 만료되면 다시 질문한다.

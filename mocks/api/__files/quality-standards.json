@@ -1,0 +1,9 @@
+{
+  "batchRisk": { "field": "defect_rate", "operator": "gte", "threshold": 4 },
+  "metrics": [
+    { "id": "batch_count", "name": "배치 수", "aggregation": "count", "field": null, "unit": "배치" },
+    { "id": "total_volume", "name": "생산량 합계", "aggregation": "sum", "field": "production_volume", "unit": "개" },
+    { "id": "average_defect_rate", "name": "배치별 평균 불량률", "aggregation": "avg", "field": "defect_rate", "unit": "1,000개당 개수", "warning": { "operator": "gte", "threshold": 4 } },
+    { "id": "risky_batch_count", "name": "위험 배치 수", "aggregation": "count", "field": null, "unit": "배치", "filter": "batchRisk" }
+  ]
+}
