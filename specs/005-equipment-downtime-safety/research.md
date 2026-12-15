@@ -14,6 +14,6 @@
 
 ## DB 초기화와 중복
 
-- **결정**: 복합 기본키와 `INSERT … ON CONFLICT DO NOTHING`으로 중복을 막는다. 반복 실행 가능한 테이블 정의 및 권한 해제 SQL을 `db/init/003-equipment-inspection-tickets.sql`에 둔다. `scripts/demo.sh`는 DB 준비 뒤 같은 파일을 `psql` 오류 중단 모드로 적용한다.
+- **결정**: 복합 기본키와 `INSERT … ON CONFLICT DO NOTHING`으로 중복을 막는다. 반복 실행 가능한 테이블 정의 및 권한 해제 SQL을 `db/init/005-equipment-inspection-tickets.sql`에 둔다. `scripts/demo.sh`는 DB 준비 뒤 같은 파일을 `psql` 오류 중단 모드로 적용한다.
 - **근거**: Postgres의 초기화 파일은 빈 DB에서만 자동 실행된다. 동일한 파일을 다시 적용하면 기존 DB를 지우지 않고도 표를 추가할 수 있다. 기존 역할 설정이 새 표에 읽기 권한을 기본으로 주므로 티켓 표에 대한 `app_readonly`의 `SELECT`를 명시적으로 해제한다.
 - **대안**: 기존 볼륨 재생성, 앱 요청마다 표 생성, 저장할 때 기존 내용을 덮어쓰는 방식은 사용하지 않는다.

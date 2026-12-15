@@ -2,7 +2,7 @@
 
 **Branch**: `proto/equipment-downtime-safety` | **Date**: 2026-12-15 | **Spec**: [명세](spec.md)
 
-**승인**: [Q-005](../../docs/OPEN_QUESTIONS.md#q-005--설비-다운타임안전-현황판-구현-계획-승인-2026-12-15), 2026-12-15.
+**승인**: [Q-009](../../docs/OPEN_QUESTIONS.md#q-009--설비-다운타임안전-현황판-구현-계획-승인-2026-12-15), 2026-12-15.
 
 ## Summary
 
@@ -17,7 +17,7 @@
 
 ## Constitution Check
 
-- **한 번에 시제품**: Q-004를 명세와 문서에 반영했다. Q-005 승인 전 앱이나 DB를 바꾸지 않는다.
+- **한 번에 시제품**: Q-008를 명세와 문서에 반영했다. Q-009 승인 전 앱이나 DB를 바꾸지 않는다.
 - **기존 대역 재사용**: 앱과 공급 서비스는 기존 구성을 유지한다. CSV를 다시 적재하지 않고, 초기화된 DB에는 티켓 표만 추가한다. 챗봇의 읽기 전용 계정은 티켓 표를 읽지 못한다.
 - **디자인 시스템**: 기존 카드, 버튼, 링크, 표, 대화상자, 입력칸을 사용한다. 1280px과 390px에서 조작과 읽기가 가능한지 확인한다.
 - **설계 후 재검토**: 새 외부 서비스, 비밀 값, 화면 라이브러리, 업무 규칙이 없다. 승인 뒤 데모를 검증하고 별도 PR로 검토를 요청한다. 예외 없음.
@@ -25,7 +25,7 @@
 ## Project Structure
 
 ```text
-specs/003-equipment-downtime-safety/
+specs/005-equipment-downtime-safety/
 ├── spec.md
 ├── plan.md
 ├── research.md
@@ -42,7 +42,7 @@ app/src/
 │   ├── ticket-actions.ts
 │   └── ticket-dialog.tsx
 └── lib/equipment-inspection.ts
-db/init/003-equipment-inspection-tickets.sql
+db/init/005-equipment-inspection-tickets.sql
 scripts/demo.sh
 ```
 

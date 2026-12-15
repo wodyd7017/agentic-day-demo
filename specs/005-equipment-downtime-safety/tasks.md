@@ -2,15 +2,15 @@
 
 **입력**: [명세](spec.md), [계획](plan.md), [데이터 모델](data-model.md), [조작 약속](contracts/equipment.md), [설계 결정](research.md), [데모 확인](quickstart.md)
 
-**시작 조건**: Q-005 승인. 새 테스트 모음이나 패키지는 추가하지 않는다.
+**시작 조건**: Q-009 승인. 새 테스트 모음이나 패키지는 추가하지 않는다.
 
 ## 1. 준비
 
-- [X] T001 `specs/003-equipment-downtime-safety/plan.md`의 승인 기록을 확인하고 `compose.yaml`, `db/init/002-load.sql`, `scripts/demo.sh`의 기존 서비스와 적재 흐름을 유지할 기준을 확인한다.
+- [X] T001 `specs/005-equipment-downtime-safety/plan.md`의 승인 기록을 확인하고 `compose.yaml`, `db/init/002-load.sql`, `scripts/demo.sh`의 기존 서비스와 적재 흐름을 유지할 기준을 확인한다.
 
 ## 2. 공통 기반
 
-- [X] T002 `db/init/003-equipment-inspection-tickets.sql`에 [데이터 모델](data-model.md#설비-점검-티켓-equipment_inspection_tickets-신규)의 `equipment_inspection_tickets.batch_id`, `equipment_inspection_tickets.inspection_type`, `equipment_inspection_tickets.inspection_text`와 복합 기본키를 구현하고, 챗봇 계정에 새 표 읽기 권한이 없도록 한다.
+- [X] T002 `db/init/005-equipment-inspection-tickets.sql`에 [데이터 모델](data-model.md#설비-점검-티켓-equipment_inspection_tickets-신규)의 `equipment_inspection_tickets.batch_id`, `equipment_inspection_tickets.inspection_type`, `equipment_inspection_tickets.inspection_text`와 복합 기본키를 구현하고, 챗봇 계정에 새 표 읽기 권한이 없도록 한다.
 - [X] T003 `scripts/demo.sh`에서 Compose 준비 직후, 이미 앱이 실행 중인지 확인하기 전에 T002의 SQL을 재실행 가능하게 적용한다. SQL 실패 시 실행을 중단하고 데이터 볼륨은 유지한다.
 
 ## 3. US1 — 먼저 볼 배치 찾기 (P1)
@@ -32,8 +32,8 @@
 ## 5. 마무리와 전달
 
 - [X] T010 [P] `docs/ARCHITECTURE.md`, `docs/FEATURE_MAP.md`, `docs/DOMAIN.md`, `docs/GLOSSARY.md`를 실제 동작과 일치시키고 계획 표시를 갱신한다.
-- [X] T011 [P] `specs/003-equipment-downtime-safety/quickstart.md`대로 기존 빌드·타입·린트를 실행한다. Codespace에서 `scripts/demo.sh` 실행 뒤 두 서비스, DB 행 수·내용·권한, 두 화면과 F-01~F-06, 1280px·390px에서 조작을 확인한다.
-- [X] T012 `specs/003-equipment-downtime-safety/tasks.md`에 완료 상태를 기록하고 브랜치를 푸시한다. PR에서 승인을 요청하고, `.scratch/handback.md`에 여는 방법과 첫 조작을 남긴다.
+- [X] T011 [P] `specs/005-equipment-downtime-safety/quickstart.md`대로 기존 빌드·타입·린트를 실행한다. Codespace에서 `scripts/demo.sh` 실행 뒤 두 서비스, DB 행 수·내용·권한, 두 화면과 F-01~F-10, 1280px·390px에서 조작을 확인한다.
+- [X] T012 `specs/005-equipment-downtime-safety/tasks.md`에 완료 상태를 기록하고 브랜치를 푸시한다. PR에서 승인을 요청하고, `.scratch/handback.md`에 여는 방법과 첫 조작을 남긴다.
 
 ## 순서와 병렬 작업
 
